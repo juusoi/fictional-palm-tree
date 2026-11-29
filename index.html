@@ -16,6 +16,14 @@
       name="description"
       content="Juuso Issakainen — Senior Test Engineer at Nitor. A teletext-styled portfolio."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Juuso Issakainen — Senior Test Engineer" />
+    <meta
+      property="og:description"
+      content="A teletext-styled portfolio. Type a page number to browse."
+    />
+    <meta property="og:url" content="https://juuso.issakainen.fi/" />
+    <meta name="twitter:card" content="summary" />
     <link rel="canonical" href="https://juuso.issakainen.fi/" />
     <link rel="stylesheet" href="assets/css/teletext.css" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -56,36 +64,43 @@
             I break things on purpose so they hold together in production.
           </p>
 
+          <p class="tt-flash">NEWS FLASH: now testing at Nitor</p>
+
           <nav class="tt-index" aria-label="Teletext pages">
             <ul class="tt-index__list">
               <li>
-                <a href="#p200">
+                <a class="tt-index__link" href="#p200">
                   <span class="tt-index__no">200</span>
-                  ABOUT
+                  <span class="tt-index__name">ABOUT</span>
+                  <span class="tt-index__desc">who I am</span>
                 </a>
               </li>
               <li>
-                <a href="#p300">
+                <a class="tt-index__link" href="#p300">
                   <span class="tt-index__no">300</span>
-                  WORK
+                  <span class="tt-index__name">WORK</span>
+                  <span class="tt-index__desc">where I have worked</span>
                 </a>
               </li>
               <li>
-                <a href="#p400">
+                <a class="tt-index__link" href="#p400">
                   <span class="tt-index__no">400</span>
-                  SKILLS
+                  <span class="tt-index__name">SKILLS</span>
+                  <span class="tt-index__desc">tools of the trade</span>
                 </a>
               </li>
               <li>
-                <a href="#p500">
+                <a class="tt-index__link" href="#p500">
                   <span class="tt-index__no">500</span>
-                  PROJECTS
+                  <span class="tt-index__name">PROJECTS</span>
+                  <span class="tt-index__desc">things I have built</span>
                 </a>
               </li>
               <li>
-                <a href="#p600">
+                <a class="tt-index__link" href="#p600">
                   <span class="tt-index__no">600</span>
-                  CONTACT
+                  <span class="tt-index__name">CONTACT</span>
+                  <span class="tt-index__desc">get in touch</span>
                 </a>
               </li>
             </ul>
@@ -94,6 +109,15 @@
           <p class="tt-hint">
             Tip: type a page number, e.g. <kbd>3</kbd><kbd>0</kbd><kbd>0</kbd>, to jump.
           </p>
+
+          <nav class="tt-fastext" aria-label="Fastext, page 100">
+            <ul>
+              <li class="tt-fastext__red"><a href="#p200">ABOUT</a></li>
+              <li class="tt-fastext__green"><a href="#p300">WORK</a></li>
+              <li class="tt-fastext__yellow"><a href="#p400">SKILLS</a></li>
+              <li class="tt-fastext__cyan"><a href="#p500">PROJECT</a></li>
+            </ul>
+          </nav>
         </section>
 
         <!-- ================= P200 ABOUT ================= -->
@@ -118,6 +142,15 @@
             Outside work: playing and watching sports and video games, great food, and
             good coffee.
           </p>
+
+          <nav class="tt-fastext" aria-label="Fastext, page 200">
+            <ul>
+              <li class="tt-fastext__red"><a href="#p100">INDEX</a></li>
+              <li class="tt-fastext__green"><a href="#p300">WORK</a></li>
+              <li class="tt-fastext__yellow"><a href="#p500">PROJECT</a></li>
+              <li class="tt-fastext__cyan"><a href="#p600">CONTACT</a></li>
+            </ul>
+          </nav>
         </section>
 
         <!-- ================= P300 WORK ================= -->
@@ -161,7 +194,18 @@
               >
             </li>
           </ul>
-          <p class="tt-dim">Full history on LinkedIn — see page 600.</p>
+          <p class="tt-dim">
+            Full history on LinkedIn — see page <a href="#p600">600</a>.
+          </p>
+
+          <nav class="tt-fastext" aria-label="Fastext, page 300">
+            <ul>
+              <li class="tt-fastext__red"><a href="#p200">ABOUT</a></li>
+              <li class="tt-fastext__green"><a href="#p400">SKILLS</a></li>
+              <li class="tt-fastext__yellow"><a href="#p600">CONTACT</a></li>
+              <li class="tt-fastext__cyan"><a href="#p100">INDEX</a></li>
+            </ul>
+          </nav>
         </section>
 
         <!-- ================= P400 SKILLS ================= -->
@@ -189,6 +233,15 @@
               Accessibility · ISTQB
             </dd>
           </dl>
+
+          <nav class="tt-fastext" aria-label="Fastext, page 400">
+            <ul>
+              <li class="tt-fastext__red"><a href="#p300">WORK</a></li>
+              <li class="tt-fastext__green"><a href="#p500">PROJECT</a></li>
+              <li class="tt-fastext__yellow"><a href="#p600">CONTACT</a></li>
+              <li class="tt-fastext__cyan"><a href="#p100">INDEX</a></li>
+            </ul>
+          </nav>
         </section>
 
         <!-- ================= P500 PROJECTS ================= -->
@@ -217,6 +270,15 @@
               </a>
             </p>
           </article>
+
+          <nav class="tt-fastext" aria-label="Fastext, page 500">
+            <ul>
+              <li class="tt-fastext__red"><a href="#p400">SKILLS</a></li>
+              <li class="tt-fastext__green"><a href="#p600">CONTACT</a></li>
+              <li class="tt-fastext__yellow"><a href="#p200">ABOUT</a></li>
+              <li class="tt-fastext__cyan"><a href="#p100">INDEX</a></li>
+            </ul>
+          </nav>
         </section>
 
         <!-- ================= P600 CONTACT ================= -->
@@ -252,17 +314,17 @@
               </span>
             </li>
           </ul>
+
+          <nav class="tt-fastext" aria-label="Fastext, page 600">
+            <ul>
+              <li class="tt-fastext__red"><a href="#p500">PROJECT</a></li>
+              <li class="tt-fastext__green"><a href="#p100">INDEX</a></li>
+              <li class="tt-fastext__yellow"><a href="#p200">ABOUT</a></li>
+              <li class="tt-fastext__cyan"><a href="#p300">WORK</a></li>
+            </ul>
+          </nav>
         </section>
       </main>
-
-      <nav class="tt-fastext" aria-label="Fastext">
-        <ul>
-          <li class="tt-fastext__red"><a href="#p200">ABOUT</a></li>
-          <li class="tt-fastext__green"><a href="#p300">WORK</a></li>
-          <li class="tt-fastext__yellow"><a href="#p400">SKILLS</a></li>
-          <li class="tt-fastext__cyan"><a href="#p600">CONTACT</a></li>
-        </ul>
-      </nav>
     </div>
   </body>
 </html>

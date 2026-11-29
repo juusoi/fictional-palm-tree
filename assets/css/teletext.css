@@ -88,6 +88,8 @@ body {
 /* ---------- pages ---------- */
 
 .tt-main {
+  display: flex;
+  flex-direction: column;
   flex: 1;
 }
 
@@ -100,11 +102,15 @@ body {
    focus management and to cover browsers without :has(). */
 .tt-page:target,
 .tt-page.is-current {
-  display: block;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 .tt-main:not(:has(.tt-page:target)) #p100 {
-  display: block;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 .tt-page:focus {
@@ -193,9 +199,34 @@ body {
   color: var(--tt-green);
 }
 
+.tt-flash {
+  margin: 0.75em 0 0;
+  padding-inline: 0.5ch;
+  color: var(--tt-black);
+  background: var(--tt-green);
+}
+
+.tt-index__name {
+  flex: 0 0 9ch;
+}
+
+.tt-index__desc {
+  color: var(--tt-dim);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Blinks for a few seconds, then settles visible (WCAG 2.2.2). */
+@keyframes tt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .tt-hint {
   color: var(--tt-dim);
   margin: 1.5em 0 0;
+  animation: tt-blink 1s step-end 4;
 }
 
 .tt-hint kbd {
@@ -275,6 +306,17 @@ a:hover {
   color: var(--tt-yellow);
 }
 
+.tt-index__link {
+  display: flex;
+  gap: 1ch;
+  text-decoration: none;
+}
+
+.tt-index__link:hover .tt-index__name,
+.tt-index__link:focus-visible .tt-index__name {
+  text-decoration: underline;
+}
+
 :focus-visible {
   outline: 0.15em solid var(--tt-white);
   outline-offset: 0.15em;
@@ -294,6 +336,11 @@ a:hover {
 }
 
 /* ---------- fastext bar ---------- */
+
+.tt-fastext {
+  margin-top: auto;
+  padding-top: 1em;
+}
 
 .tt-fastext ul {
   display: grid;
@@ -337,6 +384,38 @@ a:hover {
 .tt-fastext a:hover,
 .tt-fastext a:focus-visible {
   text-decoration: underline;
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  html,
+  body,
+  .tt-screen {
+    color: #000;
+    background: #fff;
+  }
+
+  .tt-page {
+    display: block;
+    break-inside: avoid;
+  }
+
+  .tt-flash {
+    background: none;
+  }
+
+  .tt-fastext,
+  .tt-hint,
+  .tt-skip {
+    display: none;
+  }
+
+  .tt-dh,
+  .tt-page *,
+  a {
+    color: #000;
+  }
 }
 
 /* ---------- motion ---------- */

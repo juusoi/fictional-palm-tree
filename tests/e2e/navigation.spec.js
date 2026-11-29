@@ -32,16 +32,46 @@ for (const { id, no } of PAGES) {
 
 test("every fastext link navigates", async ({ page }) => {
   await page.goto("/");
-  const bar = page.locator(".tt-fastext a");
-  const count = await bar.count();
+  const count = await page.locator("#p100 .tt-fastext a").count();
   expect(count).toBe(4);
 
   for (let i = 0; i < count; i += 1) {
     await page.goto("/");
-    const link = page.locator(".tt-fastext a").nth(i);
+    const link = page.locator("#p100 .tt-fastext a").nth(i);
     const href = await link.getAttribute("href");
     await link.click();
     await expect(page.locator(href)).toBeVisible();
+  }
+});
+
+for (const { id } of PAGES) {
+  test(`#${id} has a fastext bar whose links all resolve, including INDEX`, async ({
+    page,
+  }) => {
+    await page.goto(`/#${id}`);
+    const bar = page.locator(`#${id} .tt-fastext a`);
+    expect(await bar.count()).toBe(4);
+    await expect(page.locator(`#${id} .tt-fastext a[href="#p100"]`)).toHaveCount(
+      id === "p100" ? 0 : 1,
+    );
+
+    for (let i = 0; i < 4; i += 1) {
+      await page.goto(`/#${id}`);
+      const link = page.locator(`#${id} .tt-fastext a`).nth(i);
+      const href = await link.getAttribute("href");
+      await link.click();
+      await expect(page.locator(href)).toBeVisible();
+    }
+  });
+}
+
+test("every in-page link points at a page that exists", async ({ page }) => {
+  await page.goto("/");
+  const hrefs = await page
+    .locator('a[href^="#p"]')
+    .evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+  for (const href of hrefs) {
+    expect(await page.locator(href).count(), href).toBe(1);
   }
 });
 

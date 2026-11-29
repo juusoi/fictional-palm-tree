@@ -54,14 +54,18 @@ for (const { id, no } of PAGES) {
   });
 }
 
-test("the fastext bar keeps all four links on one row", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto("/");
+for (const { id } of PAGES) {
+  test(`the fastext bar on #${id} keeps all four links on one row`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(`/#${id}`);
 
-  const tops = await page.evaluate(() =>
-    Array.from(document.querySelectorAll(".tt-fastext li")).map((li) =>
-      Math.round(li.getBoundingClientRect().top),
-    ),
-  );
-  expect(new Set(tops).size, "the fastext bar wrapped onto two rows").toBe(1);
-});
+    const tops = await page.evaluate(
+      (pageId) =>
+        Array.from(document.querySelectorAll(`#${pageId} .tt-fastext li`)).map((li) =>
+          Math.round(li.getBoundingClientRect().top),
+        ),
+      id,
+    );
+    expect(new Set(tops).size, "the fastext bar wrapped onto two rows").toBe(1);
+  });
+}

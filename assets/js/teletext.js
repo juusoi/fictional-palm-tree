@@ -5,6 +5,7 @@
 
 import {
   DEFAULT_PAGE,
+  adjacentPage,
   formatClock,
   pageLabel,
   parsePageInput,
@@ -30,8 +31,12 @@ function tickClock() {
 
 /* ---------- routing ---------- */
 
+function currentPage() {
+  return resolveRoute(window.location.hash, pageIds, DEFAULT_PAGE);
+}
+
 function render() {
-  const current = resolveRoute(window.location.hash, pageIds, DEFAULT_PAGE);
+  const current = currentPage();
 
   for (const page of pages) {
     page.classList.toggle("is-current", page.id === current);
@@ -66,12 +71,25 @@ function onKeyDown(event) {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   if (isTypingElsewhere(event)) return;
 
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    // Shift+Arrow selects text and a held key repeats; neither should page.
+    if (event.shiftKey || event.repeat || event.defaultPrevented) return;
+    event.preventDefault();
+    keypad = { digits: "", at: 0 };
+    const delta = event.key === "ArrowRight" ? 1 : -1;
+    window.location.hash = `#${adjacentPage(currentPage(), pageIds, delta)}`;
+    return;
+  }
+
   const next = parsePageInput(keypad, event.key, Date.now());
   keypad = { digits: next.digits, at: next.at };
 
-  // Echo the partial number into the header, the way a real set does.
-  if (pageNoEl && next.digits) {
-    pageNoEl.textContent = `P${next.digits.padEnd(3, "-")}`;
+  // Echo the partial number into the header, the way a real set does, and put
+  // the real page number back once the partial entry is abandoned.
+  if (pageNoEl) {
+    pageNoEl.textContent = next.digits
+      ? `P${next.digits.padEnd(3, "-")}`
+      : pageLabel(currentPage());
   }
 
   if (next.page) {

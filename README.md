@@ -3,8 +3,8 @@
 A teletext-styled "about me" portfolio for Juuso Issakainen.
 
 Eight-colour teletext palette, a 40-column grid that holds its shape from a
-320px phone upwards, double-height headings, a header clock, and a FASTEXT
-colour bar. Modern reading UX underneath the 1980s surface.
+320px phone upwards, double-height headings, a header clock, and a per-page
+FASTEXT colour bar. Modern reading UX underneath the 1980s surface.
 
 - **Zero runtime dependencies.** No framework, no build step, no CDN, no
   fonts or analytics fetched from anywhere. The browser gets one HTML file,
@@ -37,18 +37,18 @@ npm run links      # external link check (LinkedIn blocks bots; the canonical
 npm run lint:actions  # actionlint over .github/workflows (needs the actionlint binary)
 ```
 
-| Suite                           | What it protects                                                                                                                              |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/unit/core.test.js`       | The keypad state machine, route resolution and clock formatting — the only real logic in the codebase                                         |
-| `tests/unit/site-files.test.js` | CNAME is one bare hostname, the canonical URL still matches it, robots.txt allows crawling                                                    |
-| `tests/e2e/navigation.spec.js`  | Deep links, fastext bar, back/forward, unknown-hash fallback                                                                                  |
-| `tests/e2e/keyboard.spec.js`    | Page-number shortcut, modifier safety, focus ring on every link, no keyboard trap                                                             |
-| `tests/e2e/nojs.spec.js`        | The whole site with scripting disabled                                                                                                        |
-| `tests/e2e/a11y.spec.js`        | Zero axe violations on all six pages — this is what enforces the palette's contrast rules                                                     |
-| `tests/e2e/security.spec.js`    | CSP intact, no inline script/style/handlers, no third-party requests, `rel` on external links                                                 |
-| `tests/e2e/layout.spec.js`      | The 40-column grid actually fits at 320/390/768/1440px, nothing overflows the screen, the fastext bar stays on one row — runs on every engine |
-| `tests/e2e/budget.spec.js`      | Page weight under 60KB and 8 requests, and nothing fetched outside the allowlist                                                              |
-| `tests/e2e/visual.spec.js`      | Pixel baselines at 320/390/768/1440px, clock frozen so a diff means something                                                                 |
+| Suite                           | What it protects                                                                                                                                |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/unit/core.test.js`       | The keypad state machine, route resolution, page stepping and clock formatting — the only real logic in the codebase                            |
+| `tests/unit/site-files.test.js` | CNAME is one bare hostname, the canonical URL still matches it, robots.txt allows crawling                                                      |
+| `tests/e2e/navigation.spec.js`  | Deep links, per-page fastext bars (every link on every page resolves, INDEX reachable everywhere), back/forward, unknown-hash fallback          |
+| `tests/e2e/keyboard.spec.js`    | Page-number shortcut, arrow-key paging, header echo reset, modifier safety, focus ring on every link, no keyboard trap                          |
+| `tests/e2e/nojs.spec.js`        | The whole site with scripting disabled                                                                                                          |
+| `tests/e2e/a11y.spec.js`        | Zero axe violations on all six pages — this is what enforces the palette's contrast rules                                                       |
+| `tests/e2e/security.spec.js`    | CSP intact, no inline script/style/handlers, no third-party requests, `rel` on external links                                                   |
+| `tests/e2e/layout.spec.js`      | The 40-column grid actually fits at 320/390/768/1440px, nothing overflows the screen, every fastext bar stays on one row — runs on every engine |
+| `tests/e2e/budget.spec.js`      | Page weight under 60KB and 8 requests, and nothing fetched outside the allowlist                                                                |
+| `tests/e2e/visual.spec.js`      | Pixel baselines at 320/390/768/1440px, clock frozen so a diff means something                                                                   |
 
 Visual baselines are Chromium-only on purpose: comparing font rasterisation
 across three engines produces noise, not signal.

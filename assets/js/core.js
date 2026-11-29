@@ -89,3 +89,19 @@ export function resolveRoute(hash, knownPages, fallback = DEFAULT_PAGE) {
 export function pageLabel(pageId) {
   return /^p\d{3}$/.test(pageId) ? pageId.toUpperCase() : "P___";
 }
+
+/**
+ * The page one step away from `current`, wrapping at both ends. An unknown
+ * `current` is treated as the first page, so stepping forward from nowhere
+ * lands on the second one.
+ *
+ * @param {string} current
+ * @param {readonly string[]} knownPages
+ * @param {number} delta +1 for next, -1 for previous
+ * @returns {string}
+ */
+export function adjacentPage(current, knownPages, delta) {
+  const at = Math.max(0, knownPages.indexOf(current));
+  const n = knownPages.length;
+  return knownPages[(((at + delta) % n) + n) % n];
+}
