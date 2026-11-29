@@ -101,3 +101,25 @@ test("the skip link appears on focus and jumps to the content", async ({
   await expect(skip).toBeFocused();
   await expect(skip).toBeVisible();
 });
+
+test("arrow keys step through the pages and wrap", async ({ page }) => {
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#p200")).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("#p600")).toBeVisible();
+  await expect(page).toHaveURL(/#p600$/);
+});
+
+test("a non-digit key restores the real page number in the header", async ({ page }) => {
+  await page.keyboard.press("3");
+  await expect(page.locator('[data-tt="page-no"]')).toHaveText("P3--");
+  await page.keyboard.press("x");
+  await expect(page.locator('[data-tt="page-no"]')).toHaveText("P100");
+});
+
+test("arrow keys with a modifier held do not change page", async ({ page }) => {
+  await page.keyboard.press("Shift+ArrowRight");
+  await page.keyboard.press("Alt+ArrowRight");
+  await expect(page.locator("#p100")).toBeVisible();
+});

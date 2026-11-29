@@ -32,7 +32,7 @@ test("the document has exactly one h1 and a language", async ({ page }) => {
 test("navigating moves focus to the new page", async ({ page }) => {
   await freezeClock(page);
   await page.goto("/");
-  await page.locator('.tt-fastext a[href="#p300"]').click();
+  await page.locator('#p100 .tt-fastext a[href="#p300"]').click();
   await expect(page.locator("#p300")).toBeFocused();
 });
 

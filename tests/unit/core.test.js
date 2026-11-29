@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   DEFAULT_PAGE,
+  adjacentPage,
   KEYPAD_RESET_MS,
   formatClock,
   pageLabel,
@@ -84,4 +85,18 @@ test("resolveRoute honours an explicit fallback", () => {
 test("pageLabel upper-cases a valid id and degrades safely", () => {
   assert.equal(pageLabel("p300"), "P300");
   assert.equal(pageLabel("nonsense"), "P___");
+});
+
+test("adjacentPage steps forward and back through the chain", () => {
+  assert.equal(adjacentPage("p200", PAGES, 1), "p300");
+  assert.equal(adjacentPage("p300", PAGES, -1), "p200");
+});
+
+test("adjacentPage wraps around at both ends", () => {
+  assert.equal(adjacentPage("p600", PAGES, 1), "p100");
+  assert.equal(adjacentPage("p100", PAGES, -1), "p600");
+});
+
+test("adjacentPage treats an unknown page as the index", () => {
+  assert.equal(adjacentPage("p999", PAGES, 1), "p200");
 });

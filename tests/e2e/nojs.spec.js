@@ -20,7 +20,7 @@ for (const { id } of PAGES) {
 
 test("fastext links still navigate without JavaScript", async ({ page }) => {
   await page.goto("/");
-  await page.locator('.tt-fastext a[href="#p400"]').click();
+  await page.locator('#p100 .tt-fastext a[href="#p400"]').click();
   await expect(page.locator("#p400")).toBeVisible();
 });
 
