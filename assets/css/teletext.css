@@ -21,6 +21,11 @@
 
   /* Dimmed white for de-emphasised text — still 8.9:1 on black. */
   --tt-dim: #9d9d9d;
+
+  /* Semantic aliases: use these where the colour carries meaning, and the
+     raw palette names where it is decoration. */
+  --tt-accent: var(--tt-green);
+  --tt-info: var(--tt-cyan);
   --tt-font:
     ui-monospace, "SF Mono", sfmono-regular, menlo, consolas, "Liberation Mono", monospace;
   --tt-cols: 40;
@@ -81,6 +86,7 @@ body {
   text-overflow: ellipsis;
 }
 
+.tt-header__page,
 .tt-header__clock {
   font-variant-numeric: tabular-nums;
 }
@@ -168,6 +174,14 @@ body {
   color: var(--tt-cyan);
 }
 
+.tt-accent {
+  color: var(--tt-accent);
+}
+
+.tt-info {
+  color: var(--tt-info);
+}
+
 .tt-yellow {
   color: var(--tt-yellow);
 }
@@ -196,7 +210,8 @@ body {
 .tt-index__no {
   display: inline-block;
   min-width: 4ch;
-  color: var(--tt-green);
+  color: var(--tt-accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .tt-flash {
@@ -248,6 +263,8 @@ body {
   display: flex;
   gap: 1ch;
   margin-bottom: 0.4em;
+  padding-bottom: 0.4em;
+  border-bottom: 0.1em dotted var(--tt-dim);
 }
 
 .tt-rows__year {

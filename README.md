@@ -97,6 +97,10 @@ enforced by the accessibility gate:
 - Red `#f00` (5.25:1) passes for normal text but is reserved for headings and
   accents anyway.
 
+Colour that carries meaning goes through semantic aliases in `:root`:
+`--tt-accent` (green: page numbers, years) and `--tt-info` (cyan: labels).
+Decorative uses keep the raw palette names.
+
 ## Hosting
 
 Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to
